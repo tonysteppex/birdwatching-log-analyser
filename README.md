@@ -84,3 +84,13 @@ The dictionary stores all five pieces of information together.
 B. Returning the dictionary
 return sighting sends the complete dictionary back to the calling code.
 C. Storing the result: sighting = record_bird(...)
+
+###Default parameters in Python
+1. A default parameter is a parameter that already has a value if you don't provide one when calling the function.
+2. Python uses "Unknown" whenever you don't provide a value for either field.
+3. Parameters with default values must come after parameters without default values.
+
+###Refactoring the Birdwatching Logbook
+1. Functions allow us to give each responsibility its own place.
+2. A function can receive an entire list as an argument.
+3. 

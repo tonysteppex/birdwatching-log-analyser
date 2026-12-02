@@ -1,11 +1,18 @@
 import json
 
-try:
-    with open("sightings.json", "r") as file:
-        sightings = json.load(file)
+def load_sightings():
+    try:
+        with open("sightings.json", "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
 
-except FileNotFoundError:
-    sightings = []
+
+def save_sightings(sightings):
+    with open("sightings.json", "w", encoding="utf-8") as file:
+        json.dump(sightings, file, indent=4)
+
+sightings = load_sightings()
 
 print("==============================")
 print("     BIRDWATCHING LOGBOOK")
@@ -29,8 +36,7 @@ while True:
 
         sightings.append(sighting)
 
-        with open("sightings.json", "w", encoding="utf-8") as file:
-            json.dump(sightings, file, indent=4)
+        save_sightings(sightings)
 
         print("\nObservation successfully recorded and saved!")
     else:
