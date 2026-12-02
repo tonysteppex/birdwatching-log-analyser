@@ -50,5 +50,40 @@
         "date": "12-11-26",
         "weather": "Cloudy",
         "time": "12:03 PM"
+    },
+    {
+        "bird": "Pigeon",
+        "location": "Jabi Lake",
+        "date": "21-11-26",
+        "weather": "Sunny",
+        "time": "12:34 PM"
+    },
+    {
+        "bird": "Kingfisher",
+        "location": "Katampe",
+        "date": "30-11-26",
+        "weather": "Cloudy",
+        "time": "16:30 PM"
+    },
+    {
+        "bird": "Pigeon",
+        "location": "Gwarimpa",
+        "date": "21-11-26",
+        "weather": "Rainy",
+        "time": "13:00 PM"
+    },
+    {
+        "bird": "Pigeon",
+        "location": "Jabi",
+        "date": "12-11-26",
+        "weather": "Sunny",
+        "time": "10:00 AM"
+    },
+    {
+        "bird": "Kingfisher",
+        "location": "Jos",
+        "date": "12-11-26",
+        "weather": "",
+        "time": ""
     }
 ]
