@@ -93,4 +93,12 @@ C. Storing the result: sighting = record_bird(...)
 ###Refactoring the Birdwatching Logbook
 1. Functions allow us to give each responsibility its own place.
 2. A function can receive an entire list as an argument.
-3. 
+
+###Searching by bird name
+1. in that checks whether one value exists inside another.
+2. results = [] creates an empty list to store matching observations.
+3. for sighting in sightings: checks each observation in your logbook.
+4. .lower() converts both names to lowercase, so KINGFISHER and Kingfisher are treated as the same name.
+5. == checks whether the bird names match exactly.
+6. .append(sighting) adds matching observations to the results.
+7. return results gives back the list of matches.
