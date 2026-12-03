@@ -78,12 +78,5 @@
         "date": "12-11-26",
         "weather": "Sunny",
         "time": "10:00 AM"
-    },
-    {
-        "bird": "Kingfisher",
-        "location": "Jos",
-        "date": "12-11-26",
-        "weather": "",
-        "time": ""
     }
 ]

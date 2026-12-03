@@ -102,3 +102,11 @@ C. Storing the result: sighting = record_bird(...)
 5. == checks whether the bird names match exactly.
 6. .append(sighting) adds matching observations to the results.
 7. return results gives back the list of matches.
+
+###Working with dates in Python (date-range filtering)
+1. Python's datetime module solves this by allowing us to convert date strings into dates Python can compare. (from datetime import datetime).
+2. use datetime.strptime() to convert a date written as text into a date Python can understand.
+3. %d - Day, %m - Month, %Y - Year. 
+4. date_text receives the string.
+5. return converted_date sends that object back.
+6. result receives the returned value.

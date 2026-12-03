@@ -1,3 +1,4 @@
+from datetime import datetime
 import json
 
 # 1. Load existing sightings from JSON file
@@ -66,6 +67,49 @@ def search_by_bird(sightings, bird_name):
 
     return results
 
+def search_by_date_range(sightings, start_date, end_date):
+    results = []
+
+    start = datetime.strptime(start_date, "%d-%m-%Y")
+    end = datetime.strptime(end_date, "%d-%m-%Y")
+
+    for sighting in sightings:
+        sighting_date = datetime.strptime(sighting["date"], "%d-%m-%Y")
+
+        if start <= sighting_date <= end:
+            results.append(sighting)
+
+    return results
+
+def find_date_range(sightings):
+    start_date = input("\nEnter the start date (DD-MM-YYYY): ").strip()
+    end_date = input("Enter the end date (DD-MM-YYYY): ").strip()
+
+    if not start_date or not end_date:
+        print("\nError: Both start and end dates are required for searching.")
+        return
+
+    try:
+        results = search_by_date_range(sightings, start_date, end_date)
+
+        if datetime.strptime(start_date, "%d-%m-%Y") > datetime.strptime(end_date, "%d-%m-%Y"):
+            print("\nError: Start date cannot be later than end date.")
+            return
+    except ValueError:
+        print("\nError: Invalid date format. Please use DD-MM-YYYY.")
+        return
+
+    except ValueError:
+        print("\nError: Invalid date format. Please use DD-MM-YYYY.")
+        return
+
+    if results:
+        print("\n========== SEARCH RESULTS ==========")
+        display_sightings(results)
+    else:
+        print(f"\nNo matching sightings found between {start_date} and {end_date}.")
+
+
 def search_by_location(sightings, location_name):
     results = []
 
@@ -115,7 +159,7 @@ def find_bird(sightings):
     else:
         print(f"\nNo matching sightings found.")
 
-# 5. Main function to run the logbook application
+# 6. Main function to run the logbook application
 
 def main():
     sightings = load_sightings()
@@ -126,12 +170,13 @@ def main():
 
     while True:
         print("\n1. Record a new bird sighting")
-        print("2. Search for a specific bird")
-        print("3. Search for a specific location")
-        print("4. Display all recorded sightings")
-        print("5. Exit")
+        print("2. Search by bird name")
+        print("3. Search by location")
+        print("4. Search by date range")
+        print("5. Display all recorded sightings")
+        print("6. Exit")
 
-        choice = input("\nChoose an option (1-5): ").strip()
+        choice = input("\nChoose an option (1-6): ").strip()
 
         if choice == "1":
             sighting = record_bird()
@@ -149,9 +194,12 @@ def main():
             find_location(sightings)
 
         elif choice == "4":
-            display_sightings(sightings)
+            find_date_range(sightings)
 
         elif choice == "5":
+            display_sightings(sightings)
+
+        elif choice == "6":
             print("\nThank you for using the Birdwatching Logbook. Goodbye!")
             break
 
