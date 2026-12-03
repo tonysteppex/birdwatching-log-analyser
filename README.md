@@ -1,112 +1,134 @@
-BIRDWATCHING LOGBOOK v0.1
-01 RECORD A BIRD SIGHTING
-the program should ask three questions:
-a. what bird did you observe?
-b. where did you see it?
-c. when did you see it?
+# Birdwatching Logbook
 
-Attempt:
-bird = input("What bird did you observe today? ")
-print(f"You observed a {bird}!")
+A Python command-line application for recording, managing, searching and analysing birdwatching observations.
 
-location = input("Where did you observe the bird? ")
-print(f"You observed the {bird} at {location}.")
+The project was developed as part of my journey into Python programming, with a practical interest in birdwatching and a long-term goal of exploring artificial intelligence and computer vision.
 
-date = input("What date did you observe the bird? ")
-print(f"You observed the {bird} at {location} on {date}.")
+## Features
 
-Better presentation attempt:
-.strip() removes accidental spaces at the beginning and end of an answer. For example, entering three spaces won't count as meaningful information.
+### Observation Management
+- Record bird names, observation locations, dates, weather conditions and observation times.
+- Save observations in a JSON file.
+- Load previously recorded observations when the application starts.
+- Preserve existing observations between sessions.
 
-don't need str() around your text or f-strings. print() already knows how to display them.
+### Search and Filtering
+- Search observations by bird name.
+- Search observations by location.
+- Filter observations within a date range.
+- Display all recorded observations.
 
-if/else Allows your program to make decisions.
+### Statistics
+- Calculate the total number of sightings.
+- Count the number of different bird species recorded.
+- Calculate sightings per bird.
+- Calculate sightings per observation location.
+- Identify the most frequently observed birds and locations, including ties.
 
-^ means centre the text.
-30 means use a total width of 30 characters.
+### Data Visualisation
+- Generate a bar chart showing sightings by bird species.
+- Generate a bar chart showing sightings by observation location.
+- Save charts as high-resolution PNG images.
 
-Nested conditions: You can put an if statement inside an else block.
+## Technologies Used
 
-Next feature: v0.2
-Think about birdwatching observations. Instead of displaying one bird and losing the information when the program ends, i want to keep several observations together.
-List :birds = ["Pied Crow", "Village Weaver", "Common Bulbul"]
-The application should continue accepting observations when the answer is yes and stop when the answer is no.
+- Python
+- JSON for data storage
+- Matplotlib for data visualisation
+- Git and GitHub for version control
 
-Three Python concepts will make this possible:
-a. while loop: Allows users to keep entering sightings.
-b. Lists: Hold multiple sightings together.
-c. Dictionaries: Store each sighting's bird, location and date as related information.
+## Project Structure
 
-lower(). It converts the answer to lowercase, so YES, Yes and yes are treated consistently.
+```text
+bird/
+│
+├── birdwatching_logbook.py
+├── sightings.json
+├── requirements.txt
+├── README.md
+├── bird_sightings.png
+├── location_sightings.png
+│
+└── .gitignore
+```
 
-len() that counts how many items are in a list.
-.append() that adds an item to an existing list.
-break: Stops the loop when requested.
-Dictionaries to store each observation as a complete record.
-Key identifies the information, while the value contains the actual information.
-sightings = [] Creates an empty list
-while True: Keeps the application running
-{...}: Creates an observation dictionary
-for sighting in sightings: Goes through every observation.
-len(sightings): Counts the observations.
+The PNG images are generated when the chart feature is used. They may not exist until the application has generated its charts.
 
-####Saving observations with JSON (JavaScript Object Notation)
-##Persistent data storage
-1. open(): Opens or creates a file
-2. "w": Opens the file for writing, replacing its previous contents.
-3. encoding="utf-8": Supports a wide range of characters
-4. with: Manages the file and closes it automatically
-5. json.dump(): Converts and writes Python data into JSON
-6. indent=4: Makes the JSON easier to read
-7. "r" means read mode.
-8. json.load() converts the JSON information back into Python lists and dictionaries.
-9. Why the try and except?
-The first time you run the program, sightings.json won't exist. Python would normally produce a FileNotFoundError.
-We use except to handle that situation and start with an empty list instead.
-10. .get() allows you to provide a default value when a key doesn't exist.
+## Installation
 
-###Functions (Functions allow us to separate these operations into reusable blocks.)
-Code organisation
-1. def: Tells Python you're defining a function
-2. greet_user: Function name
-3. (): Holds optional information passed into the function
-4. : - Starts the function body
-5. greet_user(): Calls or executes the function
-6. Indented code: Instructions belonging to the function.
-7. return sends information back so you can use it elsewhere in your program.
+### 1. Clone the repository
 
-####Functions with multiple parameters
-multiple parameters, arguments and variable scope. These three concepts help us turn the Birdwatching Logbook into a properly organised application.
-1. Local variable: Exists inside the function where it was created.
-2. Global variable: Can be accessed throughout the module.
-3. A. Creating a dictionary inside a function
-The dictionary stores all five pieces of information together.
-B. Returning the dictionary
-return sighting sends the complete dictionary back to the calling code.
-C. Storing the result: sighting = record_bird(...)
+```bash
+git clone https://github.com/tonysteppex/birdwatching-log-analyser.git
+```
 
-###Default parameters in Python
-1. A default parameter is a parameter that already has a value if you don't provide one when calling the function.
-2. Python uses "Unknown" whenever you don't provide a value for either field.
-3. Parameters with default values must come after parameters without default values.
+### 2. Navigate into the project folder
 
-###Refactoring the Birdwatching Logbook
-1. Functions allow us to give each responsibility its own place.
-2. A function can receive an entire list as an argument.
+```bash
+cd bird
+```
 
-###Searching by bird name
-1. in that checks whether one value exists inside another.
-2. results = [] creates an empty list to store matching observations.
-3. for sighting in sightings: checks each observation in your logbook.
-4. .lower() converts both names to lowercase, so KINGFISHER and Kingfisher are treated as the same name.
-5. == checks whether the bird names match exactly.
-6. .append(sighting) adds matching observations to the results.
-7. return results gives back the list of matches.
+### 3. Create a virtual environment
 
-###Working with dates in Python (date-range filtering)
-1. Python's datetime module solves this by allowing us to convert date strings into dates Python can compare. (from datetime import datetime).
-2. use datetime.strptime() to convert a date written as text into a date Python can understand.
-3. %d - Day, %m - Month, %Y - Year. 
-4. date_text receives the string.
-5. return converted_date sends that object back.
-6. result receives the returned value.
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the virtual environment
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Running the Application
+
+Run:
+
+```bash
+python birdwatching_logbook.py
+```
+
+Follow the menu to record observations, search your logbook, view statistics and generate charts.
+
+## Data Storage
+
+Observations are stored locally in `sightings.json` using JSON format.
+
+The application loads existing records when it starts and saves new observations as they are recorded.
+
+## Future Improvements
+
+- Bird photographs and image attachments.
+- Bird species identification using computer vision.
+- Interactive data visualisation.
+- Geographic mapping of bird observations.
+- Integration with machine learning models for bird recognition.
+
+## Learning Outcomes
+
+This project provided practical experience with:
+
+- Python variables, data types and control flow.
+- Lists and dictionaries.
+- Loops and conditional statements.
+- Functions, parameters and return values.
+- Reading and writing JSON files.
+- Exception handling.
+- Searching and filtering data.
+- Date conversion and comparison.
+- Data analysis and visualisation.
+- Virtual environments and dependency management.
+- Git and GitHub version control.
+
+## Author
+
+Tony Stephen
+Product Designer and Python learner.
